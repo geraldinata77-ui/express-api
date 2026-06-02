@@ -1,0 +1,39 @@
+<!-- views/index.ejs -->
+<%- include('partials/header', { title: title }) %>
+
+<div class="page-header">
+    <div class="subtitle">Kelola pesanan restoran Anda dengan cepat dan mudah.</div>
+    <div class="actions">
+        <a href="/add" class="button-link">+ Tambah Pesanan Baru</a>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama Pelanggan</th>
+            <th>Menu</th>
+            <th>Jumlah</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% for(const p of pesananList) { %>
+            <tr>
+                <td><%= p.id %></td>
+                <td><%= p.nama_pelanggan %></td>
+                <td><%= p.menu %></td>
+                <td><%= p.jumlah %></td>
+                <td><span class="status-badge <%= p.status %>"><%= p.status %></span></td>
+                <td>
+                    <a href="/edit/<%= p.id %>" class="button-link edit">Edit</a>
+                    <a href="/delete/<%= p.id %>" class="button-link delete" onclick="return confirm('Yakin ingin menghapus pesanan <%= p.nama_pelanggan %> - <%= p.menu %>?')">Hapus</a>
+                </td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,34 @@
+<!-- views/edit.ejs -->
+<%- include('partials/header', { title: title }) %>
+
+<div class="page-header">
+    <div>
+        <h2>Edit Pesanan #<%= pesanan.id %></h2>
+        <div class="subtitle">Ubah informasi pesanan sesuai kebutuhan.</div>
+    </div>
+    <div class="actions">
+        <a href="/" class="button-link">Kembali ke Daftar</a>
+    </div>
+</div>
+
+<form action="/edit/<%= pesanan.id %>" method="POST">
+    <label for="nama_pelanggan">Nama Pelanggan:</label>
+    <input type="text" id="nama_pelanggan" name="nama_pelanggan" value="<%= pesanan.nama_pelanggan %>" required>
+
+    <label for="menu">Menu:</label>
+    <input type="text" id="menu" name="menu" value="<%= pesanan.menu %>" required>
+
+    <label for="jumlah">Jumlah:</label>
+    <input type="number" id="jumlah" name="jumlah" min="1" value="<%= pesanan.jumlah %>" required>
+
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+        <option value="baru" <%= pesanan.status === 'baru' ? 'selected' : '' %>>Baru</option>
+        <option value="siap" <%= pesanan.status === 'siap' ? 'selected' : '' %>>Siap</option>
+        <option value="selesai" <%= pesanan.status === 'selesai' ? 'selected' : '' %>>Selesai</option>
+    </select>
+
+    <button type="submit">Update Pesanan</button>
+</form>
+
+<%- include('partials/footer') %>
